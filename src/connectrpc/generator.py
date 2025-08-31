@@ -513,9 +513,8 @@ class WSGIServerGenerator:
             service_name,
             "(implementation: ",
             self.protocol_name(),
-            ") -> WSGIApplication:",
+            ", app: ConnectWSGI = ConnectWSGI()) -> WSGIApplication:",
         )
-        self.g.P("    app = ConnectWSGI()")
         for m in self.s.methods:
             assert m.input is not None, f"Method {m.py_name} input should be resolved"
             assert m.output is not None, f"Method {m.py_name} output should be resolved"

@@ -339,8 +339,7 @@ class ConformanceServiceProtocol(typing.Protocol):
 
 CONFORMANCE_SERVICE_PATH_PREFIX = "/connectrpc.conformance.v1.ConformanceService"
 
-def wsgi_conformance_service(implementation: ConformanceServiceProtocol) -> WSGIApplication:
-    app = ConnectWSGI()
+def wsgi_conformance_service(implementation: ConformanceServiceProtocol, app: ConnectWSGI = ConnectWSGI()) -> WSGIApplication:
     app.register_unary_rpc("/connectrpc.conformance.v1.ConformanceService/Unary", implementation.unary, connectrpc.conformance.v1.service_pb2.UnaryRequest)
     app.register_server_streaming_rpc("/connectrpc.conformance.v1.ConformanceService/ServerStream", implementation.server_stream, connectrpc.conformance.v1.service_pb2.ServerStreamRequest)
     app.register_client_streaming_rpc("/connectrpc.conformance.v1.ConformanceService/ClientStream", implementation.client_stream, connectrpc.conformance.v1.service_pb2.ClientStreamRequest)

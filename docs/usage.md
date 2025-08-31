@@ -149,7 +149,7 @@ if output.error() is not None:
 The generated code includes a function to mount an object implementing your service as a WSGI application:
 
 ```python
-def wsgi_eliza_service(implementation: ElizaServiceProtocol) -> WSGIApplication:
+def wsgi_eliza_service(implementation: ElizaServiceProtocol, app: ConnectWSGI = ConnectWSGI()) -> WSGIApplication:
     ...
 ```
 
@@ -162,12 +162,12 @@ class ElizaServiceImpl:
     def say(self, req: ClientRequest[eliza_pb2.SayRequest]) -> ServerResponse[eliza_pb2.SayResponse]:
         response = eliza_pb2.SayResponse(sentence=f"You said: {req.msg.sentence}")
         return ServerResponse(response)
-    
+
     def converse(self, req: ClientStream[eliza_pb2.ConverseRequest]) -> ServerStream[eliza_pb2.ConverseResponse]:
         def generate_responses():
             for msg in req:
                 yield eliza_pb2.ConverseResponse(sentence=f"You said: {msg.sentence}")
-        
+
         return ServerStream(generate_responses())
 ```
 

@@ -118,7 +118,7 @@ The generated code includes a function that you can use to mount an
 object which implements your service as a WSGI application:
 
 ```python
-def wsgi_eliza_service(implementation: ElizaServiceProtocol) -> WSGIApplication:
+def wsgi_eliza_service(implementation: ElizaServiceProtocol, app: ConnectWSGI = ConnectWSGI()) -> WSGIApplication:
     ...
 ```
 
